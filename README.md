@@ -89,6 +89,12 @@ Then open http://127.0.0.1:8000/docs for the interactive docs. The app uses `dat
 
 The bundled pickles loaded without errors with scikit-learn 1.7 when this was published.
 
+## Training
+
+Training is in `Stroke-Training.ipynb`. It loads the Kaggle stroke dataset (`healthcare-dataset-stroke-data.csv`), fills missing `bmi` values with the mean, and filters rows to `avg_glucose_level <= 250` and `bmi <= 50`. It then applies `LabelEncoder` to `gender`, `ever_married`, `work_type`, `Residence_type`, and `smoking_status`, makes a stratified 80/20 train/test split, scales features with `StandardScaler`, and fits `LogisticRegression` with `class_weight='balanced'` and `max_iter=1000`. The notebook prints a classification report and accuracy, tests one record, and saves the model and scaler with `joblib.dump`.
+
+Note: the notebook saves the files as `stroke_model.pkl 2` and `scaler.pkl stroke 2`, while the API loads `stroke_model.pkl` and `scaler.pkl`. Rename the notebook outputs before using them with the API.
+
 ## What is not in this repository
 
-The training code, the dataset and the evaluation are not included. No accuracy figure or other metric is reported here, because none belongs to this repository.
+The Kaggle dataset CSV is not included. The notebook expects `/content/healthcare-dataset-stroke-data.csv`; download the file from Kaggle before running it.
